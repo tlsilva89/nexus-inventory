@@ -1,0 +1,25 @@
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: nexus_inventory_db
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: nexus_root_2024
+      MYSQL_DATABASE: nexus_inventory
+      MYSQL_USER: nexus_user
+      MYSQL_PASSWORD: nexus_pass_2024
+    ports:
+      - "3306:3306"
+    command: --mysql-native-password=ON
+    volumes:
+      - nexus_mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "nexus_user", "-pnexus_pass_2024"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 40s
+
+volumes:
+  nexus_mysql_data:
+    name: nexus_mysql_data

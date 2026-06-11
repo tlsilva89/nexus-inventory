@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="NexusInventory.API/NexusInventory.API.csproj" />
+  <Project Path="NexusInventory.Application/NexusInventory.Application.csproj" />
+  <Project Path="NexusInventory.Domain/NexusInventory.Domain.csproj" />
+  <Project Path="NexusInventory.Infrastructure/NexusInventory.Infrastructure.csproj" />
+</Solution>
